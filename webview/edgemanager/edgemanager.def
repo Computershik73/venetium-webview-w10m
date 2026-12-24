@@ -1,0 +1,6 @@
+LIBRARY EdgeManager
+EXPORTS
+    CreateCoreWebViewControl
+    DllGetActivationFactory PRIVATE
+    VwSetHostedApp
+    VwSetSitePage

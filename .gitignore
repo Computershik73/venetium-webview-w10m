@@ -1,0 +1,15 @@
+kit/bin/
+kit/out/
+kit/microsoft/
+engine/out/
+*.dll
+*.exe
+*.obj
+*.lib
+*.pdb
+*.zip
+*.pfx
+*.pem
+*.log
+__pycache__/
+*.pyc
