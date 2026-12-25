@@ -77,8 +77,10 @@ They run the phone's own code in an emulator on the PC, without any request to t
 
 ## Installing
 
-A phone with build 10.0.15254.603 is needed, and a changed `ci.dll` that lets it load system files not signed by Microsoft. On a
-Lumia, Root Access in WPinternals does that. The kit's own instructions are [`kit/README_EN.txt`](kit/README_EN.txt).
+A phone with build 10.0.15254.603 is needed, and a changed `ci.dll` that lets it load system files not signed by Microsoft. `ci.dll`
+alone is not enough: the phone's bootloader must accept modified files as well. On a Lumia, WPinternals changes both when it enables
+Root Access. **Do not replace `ci.dll` by hand:** with an ordinary bootloader the phone will no longer start. The kit's own
+instructions are [`kit/README_EN.txt`](kit/README_EN.txt).
 
 `setup.ps1` checks the build, `ci.dll`, free space and every file before it writes anything, and keeps copies of what it replaces on
 the PC.

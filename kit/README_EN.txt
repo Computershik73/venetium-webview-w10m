@@ -1,5 +1,7 @@
 VENETIUM FOR WINDOWS 10 MOBILE APPS - for build 10.0.15254.603
 Version 7
+Instructions corrected on 25 December 2026. They used to say that signature checks in the bootloader need not be
+disabled. That was wrong and could leave a phone unable to start: see WHAT YOU NEED, item 2.
 The patches are by Computershik. Telegram channel: https://t.me/cmplog
 
 WHAT IT DOES
@@ -28,12 +30,14 @@ WHAT YOU NEED
   1. A phone with Windows 10 Mobile build 10.0.15254.603
      (on the phone: Settings - System - About - OS build).
   2. Root Access enabled.
-     In essence the kit needs one change - a modified ci.dll that lets system DLLs not signed by Microsoft load
-     (ours are signed with our own certificate). Root Access is simply the easiest way to get it. You do NOT need
-     to disable signature checks in the Windows bootloader: our DLLs load inside the already-running system.
+     The kit needs a modified ci.dll: it lets system DLLs not signed by Microsoft load (ours are signed with our own
+     certificate). But ci.dll alone is not enough: the phone's bootloader must accept modified files as well.
+     WPInternals changes both.
+     DO NOT REPLACE ci.dll BY HAND: with an ordinary bootloader the phone will no longer start.
      Lumia: the bootloader is unlocked with WPInternals, and Root Access is enabled there too.
-     HP Elite x3 and others: WPInternals does not support them; they need the same changed system file, ci.dll.
-     Without it the phone will not load the kit's files. The installer checks ci.dll and changes nothing.
+     HP Elite x3 and others: WPInternals does not support them. The kit is only for a phone that already has the same
+     modified ci.dll and starts with it.
+     The installer checks only ci.dll: if it is not the modified one, it says so and writes nothing.
   3. About 270 MB free on the system partition, MainOS. The installer checks this too.
   4. For the Mail change, its latest phone version, 16006.11001.20116.0. Update Mail in the phone's app store first.
      If the version is different, the installer skips Mail, says so, and installs the rest. After updating Mail you can
